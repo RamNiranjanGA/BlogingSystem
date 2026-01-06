@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="/">Home</a>
+      <a href="/new">New Post</a>
+    </div>
+  </header>
+
+  <div class="post-contain">
+    <% posts.forEach(post=> { %>
+      <div class="post-card">
+        <h2>
+          <a href="/posts/<%= post.id %>">
+            <%= post.title %>
+          </a>
+        </h2>
+
+        <p class="meta">
+          Posted on <%= new Date(post.createdAt).toLocaleString() %>
+        </p>
+
+        <p>
+          <%= post.content.substring(0, 100) %>...
+        </p>
+
+        <a href="/posts/<%= post.id %>" class="read-more">Read More</a>
+      </div>
+    <% }) %>
+  </div>
+
+  <footer>
+    <p>© <%= new Date().getFullYear() %> My File Blog | Built with Node.js & EJS</p>
+  </footer>
+
+</body>
+</html>
